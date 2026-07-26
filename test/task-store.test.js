@@ -33,3 +33,14 @@ test("enforces the pending task limit", () => {
     (error) => error.status === 429 && error.code === "queue_full",
   );
 });
+
+test("filters tasks by status and priority", () => {
+  let nextId = 0;
+  const tasks = store({ id: () => `task-${++nextId}` });
+  tasks.create({ title: "Routine export", priority: "normal", payload: {} });
+  const urgent = tasks.create({ title: "Restore production", priority: "urgent", payload: {} });
+  tasks.cancel(urgent.id);
+
+  assert.deepEqual(tasks.list({ priority: "urgent" }).map((task) => task.id), [urgent.id]);
+  assert.deepEqual(tasks.list({ status: "pending" }).map((task) => task.id), ["task-1"]);
+});

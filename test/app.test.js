@@ -60,3 +60,20 @@ test("returns structured validation errors", async () => {
     assert.equal((await response.json()).error.code, "invalid_task");
   });
 });
+
+test("filters tasks by status and priority", async () => {
+  const store = new TaskStore({ id: () => "task-filtered" });
+  store.create({ title: "Restore production", priority: "urgent", payload: {} });
+
+  await withServer(async (baseUrl) => {
+    const matching = await fetch(`${baseUrl}/v1/tasks?status=pending&priority=urgent`);
+    assert.equal((await matching.json()).tasks.length, 1);
+
+    const excluded = await fetch(`${baseUrl}/v1/tasks?priority=normal`);
+    assert.equal((await excluded.json()).tasks.length, 0);
+
+    const invalid = await fetch(`${baseUrl}/v1/tasks?status=finished`);
+    assert.equal(invalid.status, 422);
+    assert.equal((await invalid.json()).error.code, "invalid_filter");
+  }, { store });
+});

@@ -1,6 +1,6 @@
 import { ApiError, errorBody } from "./errors.js";
 import { TaskStore } from "./task-store.js";
-import { validateCreateTask } from "./validation.js";
+import { validateCreateTask, validateListTaskFilters } from "./validation.js";
 
 export function createApp({ store = new TaskStore(), apiKey } = {}) {
   return async function handle(request, response) {
@@ -22,7 +22,9 @@ export function createApp({ store = new TaskStore(), apiKey } = {}) {
         return send(response, 201, { task });
       }
       if (url.pathname === "/v1/tasks" && request.method === "GET") {
-        return send(response, 200, { tasks: store.list() });
+        return send(response, 200, {
+          tasks: store.list(validateListTaskFilters(url.searchParams)),
+        });
       }
 
       const match = /^\/v1\/tasks\/([^/]+)(\/cancel)?$/.exec(url.pathname);

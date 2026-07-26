@@ -29,8 +29,10 @@ export class TaskStore {
     return structuredClone(task);
   }
 
-  list() {
+  list({ status, priority } = {}) {
     return [...this.tasks.values()]
+      .filter((task) => !status || task.status === status)
+      .filter((task) => !priority || task.priority === priority)
       .sort((left, right) => right.createdAt.localeCompare(left.createdAt))
       .map((task) => structuredClone(task));
   }

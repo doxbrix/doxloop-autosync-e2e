@@ -1,6 +1,7 @@
 import { ApiError } from "./errors.js";
 
-const PRIORITIES = new Set(["normal", "high"]);
+const PRIORITIES = new Set(["normal", "high", "urgent"]);
+const STATUSES = new Set(["pending", "canceled"]);
 
 export function validateCreateTask(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
@@ -23,7 +24,7 @@ export function validateCreateTask(input) {
       422,
       "invalid_task",
       "Task validation failed",
-      { priority: "must be normal or high" },
+      { priority: "must be normal, high, or urgent" },
     );
   }
 
@@ -38,4 +39,22 @@ export function validateCreateTask(input) {
   }
 
   return { title, priority, payload };
+}
+
+export function validateListTaskFilters(searchParams) {
+  const status = searchParams.get("status");
+  const priority = searchParams.get("priority");
+
+  if (status && !STATUSES.has(status)) {
+    throw new ApiError(422, "invalid_filter", "Unsupported task status filter", {
+      status: "must be pending or canceled",
+    });
+  }
+  if (priority && !PRIORITIES.has(priority)) {
+    throw new ApiError(422, "invalid_filter", "Unsupported task priority filter", {
+      priority: "must be normal, high, or urgent",
+    });
+  }
+
+  return { status, priority };
 }
