@@ -1,6 +1,6 @@
 import { ApiError } from "./errors.js";
 
-const PRIORITIES = new Set(["normal", "high", "urgent", "critical"]);
+const PRIORITIES = new Set(["normal", "high", "urgent", "critical", "bulk"]);
 const STATUSES = new Set(["pending", "canceled"]);
 
 export function validateCreateTask(input) {
@@ -24,7 +24,7 @@ export function validateCreateTask(input) {
       422,
       "invalid_task",
       "Task validation failed",
-      { priority: "must be normal, high, urgent, or critical" },
+      { priority: "must be normal, high, urgent, critical, or bulk" },
     );
   }
 
@@ -52,7 +52,7 @@ export function validateListTaskFilters(searchParams) {
   }
   if (priority && !PRIORITIES.has(priority)) {
     throw new ApiError(422, "invalid_filter", "Unsupported task priority filter", {
-      priority: "must be normal, high, urgent, or critical",
+      priority: "must be normal, high, urgent, critical, or bulk",
     });
   }
 

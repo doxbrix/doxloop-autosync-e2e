@@ -9,3 +9,11 @@ test("accepts critical priority for creation and listing", () => {
   const filters = validateListTaskFilters(new URLSearchParams("priority=critical"));
   assert.equal(filters.priority, "critical");
 });
+
+test("accepts bulk priority for low-urgency batch work", () => {
+  const task = validateCreateTask({ title: "Rebuild search index", priority: "bulk" });
+  assert.equal(task.priority, "bulk");
+
+  const filters = validateListTaskFilters(new URLSearchParams("priority=bulk"));
+  assert.equal(filters.priority, "bulk");
+});
