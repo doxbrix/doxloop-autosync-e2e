@@ -1,5 +1,5 @@
 const DEFAULT_PORT = 4100;
-const DEFAULT_MAX_PENDING_TASKS = 100;
+const DEFAULT_MAX_PENDING_TASKS = 125;
 
 export function loadConfig(env = process.env) {
   return {

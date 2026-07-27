@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { ApiError } from "./errors.js";
 
 export class TaskStore {
-  constructor({ maxPendingTasks = 100, now = () => new Date(), id = randomUUID } = {}) {
+  constructor({ maxPendingTasks = 125, now = () => new Date(), id = randomUUID } = {}) {
     this.maxPendingTasks = maxPendingTasks;
     this.now = now;
     this.id = id;

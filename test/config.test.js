@@ -7,7 +7,7 @@ test("loadConfig supplies documented defaults", () => {
     host: "127.0.0.1",
     port: 4100,
     apiKey: undefined,
-    maxPendingTasks: 100,
+    maxPendingTasks: 125,
   });
 });
 
