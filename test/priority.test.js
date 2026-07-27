@@ -17,3 +17,11 @@ test("accepts bulk priority for low-urgency batch work", () => {
   const filters = validateListTaskFilters(new URLSearchParams("priority=bulk"));
   assert.equal(filters.priority, "bulk");
 });
+
+test("accepts low priority for deferrable work", () => {
+  const task = validateCreateTask({ title: "Warm the report cache", priority: "low" });
+  assert.equal(task.priority, "low");
+
+  const filters = validateListTaskFilters(new URLSearchParams("priority=low"));
+  assert.equal(filters.priority, "low");
+});
