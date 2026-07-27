@@ -9,12 +9,12 @@ export function validateCreateTask(input) {
   }
 
   const title = typeof input.title === "string" ? input.title.trim() : "";
-  if (title.length < 3 || title.length > 120) {
+  if (title.length < 3 || title.length > 160) {
     throw new ApiError(
       422,
       "invalid_task",
       "Task validation failed",
-      { title: "must be between 3 and 120 characters" },
+      { title: "must be between 3 and 160 characters" },
     );
   }
 
