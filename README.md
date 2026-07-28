@@ -21,7 +21,7 @@ every `/v1/*` request.
 | `PORT` | `8080` | TCP port bound on `127.0.0.1`. |
 | `QUEUEPILOT_API_KEY` | unset | When set, every `/v1/*` request must send the same value in `x-api-key`. |
 | `MAX_PENDING_TASKS` | `500` | Combined ceiling for `scheduled` and `pending` tasks. |
-| `RATE_LIMIT_PER_MINUTE` | `120` | Requests allowed per caller per minute on `/v1/*`. |
+| `RATE_LIMIT_PER_MINUTE` | `150` | Requests allowed per caller per minute on `/v1/*`. |
 | `TASK_RETENTION_MINUTES` | `60` | How long settled tasks are kept before pruning. |
 | `QUEUEPILOT_LOG_LEVEL` | `info` | One of `debug`, `info`, `warn`, `error`. |
 

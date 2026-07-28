@@ -1,6 +1,6 @@
 const DEFAULT_PORT = 8080;
 const DEFAULT_MAX_PENDING_TASKS = 500;
-const DEFAULT_RATE_LIMIT_PER_MINUTE = 120;
+const DEFAULT_RATE_LIMIT_PER_MINUTE = 150;
 const DEFAULT_TASK_RETENTION_MINUTES = 60;
 const LOG_LEVELS = new Set(["debug", "info", "warn", "error"]);
 

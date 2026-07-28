@@ -8,7 +8,7 @@ test("loadConfig supplies documented defaults", () => {
     port: 8080,
     apiKey: undefined,
     maxPendingTasks: 500,
-    rateLimitPerMinute: 120,
+    rateLimitPerMinute: 150,
     taskRetentionMinutes: 60,
     logLevel: "info",
   });
